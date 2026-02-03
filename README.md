@@ -1,61 +1,84 @@
-# Remotion + React Three Fiber Starter Template
+# 🔮 sphere-viz
 
-<p align="center">
-    <img src="demo.gif" style="border-radius: 5px">
-</p>
+Audio-reactive 3D sphere visualizer that creates stunning videos from any audio file.
 
-[This is a template repository, click "Use this template" to create a repository based off this template!](https://github.com/JonnyBurger/remotion-template-three/generate)
+![Demo](demo.gif)
 
-This is a lightweight boilerplate for [Remotion](https://github.com/jonnyburger/remotion) with [React Three Fiber](https://github.com/pmndrs/react-three-fiber) and [@remotion/three](http://remotion.dev/docs/three) preinstalled.
+## Features
 
-- [Remotion documentation](https://remotion.dev)
-- [React Three Fiber documentation](https://docs.pmnd.rs/react-three-fiber)
-- [@remotion/three documentation](http://remotion.dev/docs/three)
+- 🎵 **Audio-reactive** - Sphere vertices displace based on frequency analysis
+- 🌐 **Wireframe aesthetic** - Clean, glowing wireframe with vertex points
+- ✨ **Bloom effects** - Post-processing for that electric glow
+- 📹 **Video output** - Renders to high-quality MP4
+- 🎨 **Customizable** - Colors, detail level, and more
 
-This example features a phone with a screen. You can easily switch out the video and change a series of parameters, like size, color, aspect ratio, corner radius etc. of the phone.
+## Quick Start
 
-You can also simply delete everything inside the canvas to start off with your own 3D project.
+```bash
+# Clone and install
+git clone https://github.com/axiombot/sphere-viz
+cd sphere-viz
+npm install
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i
-```
-
-**Start Preview**
-
-```console
+# Preview in browser
 npm run dev
+
+# Render a video
+npx remotion render SphereViz output.mp4 --props '{"audioSrc": "http://localhost:3000/public/audio.mp3"}'
 ```
 
-**Render MP4 video**
+## CLI Usage
 
-```console
-npx remotion render
+```bash
+# Basic usage
+npx sphere-viz input.mp3 output.mp4
+
+# With options
+npx sphere-viz music.wav viz.mp4 --color "#FF00FF" --bg "#000000"
+
+# Square format for social media
+npx sphere-viz audio.mp3 social.mp4 --square
 ```
 
-**Upgrade Remotion**
+### Options
 
-```console
-npx remotion upgrade
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--color <hex>` | Sphere color | `#00E5FF` |
+| `--bg <hex>` | Background color | `#0A0C10` |
+| `--detail <n>` | Sphere detail (8-64) | `32` |
+| `--square` | Square output (1080x1080) | `false` |
+| `--no-wireframe` | Hide wireframe | `false` |
+| `--no-points` | Hide vertex points | `false` |
+
+## How It Works
+
+1. **Audio Analysis** - FFT analysis extracts frequency bands (bass, mid, treble)
+2. **Vertex Displacement** - Bass affects equator, mids create ripples, treble adds detail
+3. **Post-processing** - Bloom shader creates the glow effect
+4. **Video Rendering** - Remotion renders frame-by-frame to MP4
+
+## Compositions
+
+- `SphereViz` - 1920x1080 (16:9 landscape)
+- `SphereVizSquare` - 1080x1080 (1:1 square)
+
+## Development
+
+```bash
+# Start Remotion Studio
+npm run dev
+
+# Type check
+npm run lint
 ```
 
-## Docs
+## Built With
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/JonnyBurger/remotion/issues/new).
+- [Remotion](https://remotion.dev) - React for videos
+- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) - Three.js for React
+- [postprocessing](https://github.com/pmndrs/postprocessing) - Post-processing effects
 
 ## License
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
-
-The content of this template is licensed under MIT.
+MIT

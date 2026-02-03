@@ -1,55 +1,67 @@
 import { Composition, staticFile } from "remotion";
-import { Scene, myCompSchema } from "./Scene";
-import { getMediaMetadata } from "./helpers/get-media-metadata";
-
-// Welcome to the Remotion Three Starter Kit!
-// Two compositions have been created, showing how to use
-// the `ThreeCanvas` component and the `useVideoTexture` hook.
-
-// You can play around with the example or delete everything inside the canvas.
-
-// Remotion Docs:
-// https://remotion.dev/docs
-
-// @remotion/three Docs:
-// https://remotion.dev/docs/three
-
-// React Three Fiber Docs:
-// https://docs.pmnd.rs/react-three-fiber/getting-started/introduction
+import { getAudioDurationInSeconds } from "@remotion/media-utils";
+import { SphereViz, sphereVizSchema } from "./SphereViz";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Audio-Reactive Sphere Visualization */}
       <Composition
-        id="Scene"
-        component={Scene}
+        id="SphereViz"
+        component={SphereViz}
         fps={30}
         durationInFrames={300}
-        width={1280}
-        height={720}
-        schema={myCompSchema}
+        width={1920}
+        height={1080}
+        schema={sphereVizSchema}
         defaultProps={{
-          deviceType: "phone",
-          phoneColor: "rgba(110, 152, 191, 0.00)" as const,
-          baseScale: 1,
-          mediaMetadata: null,
-          videoSrc: null,
+          audioSrc: staticFile("audio.mp3"),
+          backgroundColor: "#0A0C10",
+          sphereColor: "#00E5FF",
+          sphereDetail: 32,
+          showWireframe: true,
+          showPoints: true,
         }}
         calculateMetadata={async ({ props }) => {
-          const videoSrc =
-            props.deviceType === "phone"
-              ? staticFile("phone.mp4")
-              : staticFile("tablet.mp4");
+          // Auto-detect audio duration
+          try {
+            const duration = await getAudioDurationInSeconds(props.audioSrc);
+            return {
+              durationInFrames: Math.ceil(duration * 30),
+            };
+          } catch {
+            // Fallback duration if audio not found
+            return { durationInFrames: 300 };
+          }
+        }}
+      />
 
-          const mediaMetadata = await getMediaMetadata(videoSrc);
-
-          return {
-            props: {
-              ...props,
-              mediaMetadata,
-              videoSrc,
-            },
-          };
+      {/* Square format for social media */}
+      <Composition
+        id="SphereVizSquare"
+        component={SphereViz}
+        fps={30}
+        durationInFrames={300}
+        width={1080}
+        height={1080}
+        schema={sphereVizSchema}
+        defaultProps={{
+          audioSrc: staticFile("audio.mp3"),
+          backgroundColor: "#0A0C10",
+          sphereColor: "#00E5FF",
+          sphereDetail: 32,
+          showWireframe: true,
+          showPoints: true,
+        }}
+        calculateMetadata={async ({ props }) => {
+          try {
+            const duration = await getAudioDurationInSeconds(props.audioSrc);
+            return {
+              durationInFrames: Math.ceil(duration * 30),
+            };
+          } catch {
+            return { durationInFrames: 300 };
+          }
         }}
       />
     </>
